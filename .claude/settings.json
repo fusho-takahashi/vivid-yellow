@@ -1,4 +1,15 @@
 {
+  "permissions": {
+    "allow": ["Bash(gh pr view:*)"],
+    "ask": ["Bash(rm:*)"],
+    "deny": [
+      "Bash(sudo:*)",
+      "Read(./.env)",
+      "Read(./.env.local)",
+      "Read(./.env.production)",
+      "Read(./.env.development)"
+    ]
+  },
   "hooks": {
     "PostToolUse": [
       {
