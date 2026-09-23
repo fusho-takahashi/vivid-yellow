@@ -13,7 +13,7 @@ import { TagList } from './tag-list';
   template: `
     @if (post(); as post) {
       <header vltStack gap="3" class="post-header">
-        <h1 class="post-title">{{ post.title }}</h1>
+        <h1 class="post-title"><span class="post-title-label">{{ post.title }}</span></h1>
         <time class="post-meta" [attr.datetime]="post.publishedAt">
           {{ post.publishedAt | date: dateFormat : timezone }}
         </time>

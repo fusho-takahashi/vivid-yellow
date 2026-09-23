@@ -25,7 +25,7 @@ const currentTag = tagsResponse.contents.find((t: Tag) => t.id === tag);
 	description={`${currentTag?.name}タグの記事一覧`}
 >
 	<header class="page-header">
-		<h1 class="page-title"><span class="page-title-accent">#{currentTag?.name}</span> の記事</h1>
+		<h1 class="page-title"><span class="page-title-label">#{currentTag?.name}</span> の記事</h1>
 		<p class="post-meta">{posts.length}件の記事</p>
 	</header>
 	<PostList posts={posts} emptyText="このタグの記事がありません。" />

@@ -32,7 +32,7 @@
 | `disabled` | 真偽値（属性だけ書けば true） | — |
 | `iconOnly` | 真偽値（属性だけ書けば true） | — |
 
-上書きに使える公開プロパティ: `--vlt-button-bg`, `--vlt-button-bg-hover`, `--vlt-button-fg`, `--vlt-button-fg-hover`, `--vlt-button-border`
+上書きに使える公開プロパティ: `--vlt-button-bg`, `--vlt-button-bg-hover`, `--vlt-button-fg`, `--vlt-button-fg-hover`, `--vlt-button-border`, `--vlt-button-shadow`
 
 存在しない入力（取り違えやすい）: `color` → intent、`theme` → intent、`kind` → variant、`appearance` → variant、`fill` → variant
 
@@ -236,12 +236,15 @@
 | `--vlt-radius-{size}` | 角丸。sm md lg full |
 | `--vlt-shadow-{size}` | 影。sm md lg。dark では自動で調整される |
 | `--vlt-control-height-{size}` | ボタン・入力欄の高さ。sm md lg |
+| `--vlt-color-control-border` | ボタン・入力欄・raised カードの枠の色。既定テーマでは透明、ブランドテーマが付ける |
+| `--vlt-border-width` | 枠の太さ。ブランドテーマで変わる（vivid-yellow は 2px）。自前の枠線もこれに合わせる |
+| `--vlt-control-shadow` | ボタンと入力欄の影。既定テーマでは none |
 
 ### 一覧
 
 **色（セマンティック）**
 
-`--vlt-color-primary-solid` `--vlt-color-primary-solid-hover` `--vlt-color-primary-on-solid` `--vlt-color-primary-fg` `--vlt-color-primary-subtle` `--vlt-color-primary-on-subtle` `--vlt-color-bg-canvas` `--vlt-color-bg-surface` `--vlt-color-bg-raised` `--vlt-color-bg-subtle` `--vlt-color-bg-inverse` `--vlt-color-text-primary` `--vlt-color-text-secondary` `--vlt-color-text-muted` `--vlt-color-text-inverse` `--vlt-color-border-default` `--vlt-color-border-strong` `--vlt-color-focus-ring` `--vlt-color-danger-solid` `--vlt-color-danger-solid-hover` `--vlt-color-danger-on-solid` `--vlt-color-danger-fg` `--vlt-color-danger-subtle` `--vlt-color-danger-on-subtle` `--vlt-color-warning-solid` `--vlt-color-warning-solid-hover` `--vlt-color-warning-on-solid` `--vlt-color-warning-fg` `--vlt-color-warning-subtle` `--vlt-color-warning-on-subtle` `--vlt-color-success-solid` `--vlt-color-success-solid-hover` `--vlt-color-success-on-solid` `--vlt-color-success-fg` `--vlt-color-success-subtle` `--vlt-color-success-on-subtle` `--vlt-color-neutral-solid` `--vlt-color-neutral-solid-hover` `--vlt-color-neutral-on-solid` `--vlt-color-neutral-fg` `--vlt-color-neutral-subtle` `--vlt-color-neutral-on-subtle`
+`--vlt-color-primary-solid` `--vlt-color-primary-solid-hover` `--vlt-color-primary-on-solid` `--vlt-color-primary-fg` `--vlt-color-primary-subtle` `--vlt-color-primary-on-subtle` `--vlt-color-bg-canvas` `--vlt-color-border-default` `--vlt-color-border-strong` `--vlt-color-control-border` `--vlt-color-bg-surface` `--vlt-color-bg-raised` `--vlt-color-bg-subtle` `--vlt-color-bg-inverse` `--vlt-color-text-primary` `--vlt-color-text-secondary` `--vlt-color-text-muted` `--vlt-color-text-inverse` `--vlt-color-focus-ring` `--vlt-color-danger-solid` `--vlt-color-danger-solid-hover` `--vlt-color-danger-on-solid` `--vlt-color-danger-fg` `--vlt-color-danger-subtle` `--vlt-color-danger-on-subtle` `--vlt-color-warning-solid` `--vlt-color-warning-solid-hover` `--vlt-color-warning-on-solid` `--vlt-color-warning-fg` `--vlt-color-warning-subtle` `--vlt-color-warning-on-subtle` `--vlt-color-success-solid` `--vlt-color-success-solid-hover` `--vlt-color-success-on-solid` `--vlt-color-success-fg` `--vlt-color-success-subtle` `--vlt-color-success-on-subtle` `--vlt-color-neutral-solid` `--vlt-color-neutral-solid-hover` `--vlt-color-neutral-on-solid` `--vlt-color-neutral-fg` `--vlt-color-neutral-subtle` `--vlt-color-neutral-on-subtle`
 
 **余白**
 
@@ -253,11 +256,11 @@
 
 **角丸・影**
 
-`--vlt-radius-sm` `--vlt-radius-md` `--vlt-radius-lg` `--vlt-radius-full` `--vlt-shadow-sm` `--vlt-shadow-md` `--vlt-shadow-lg`
+`--vlt-radius-sm` `--vlt-radius-md` `--vlt-radius-lg` `--vlt-shadow-sm` `--vlt-shadow-md` `--vlt-shadow-lg` `--vlt-radius-full`
 
 **コントロール・フォーカス**
 
-`--vlt-control-height-sm` `--vlt-control-height-md` `--vlt-control-height-lg` `--vlt-focus-ring-width` `--vlt-focus-ring-offset`
+`--vlt-control-shadow` `--vlt-control-shadow-active` `--vlt-control-press` `--vlt-control-height-sm` `--vlt-control-height-md` `--vlt-control-height-lg` `--vlt-focus-ring-width` `--vlt-focus-ring-offset`
 
 **重なり順**
 

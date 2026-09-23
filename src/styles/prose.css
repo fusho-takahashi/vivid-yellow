@@ -22,8 +22,8 @@
 .prose h2 {
   font-size: var(--vlt-font-size-xl);
   line-height: var(--vlt-line-height-xl);
-  padding-block-end: var(--vlt-space-2);
-  border-block-end: 2px solid var(--vlt-color-primary-solid);
+  padding-inline-start: var(--vlt-space-3);
+  border-inline-start: var(--vlt-space-2) solid var(--vlt-color-primary-solid);
 }
 
 .prose h3 {
@@ -59,8 +59,9 @@
 
 .prose blockquote {
   padding: var(--vlt-space-3) var(--vlt-space-4);
-  border-inline-start: 4px solid var(--vlt-color-primary-solid);
-  background: var(--vlt-color-bg-subtle);
+  border: var(--vlt-border-width) solid var(--vlt-color-border-default);
+  border-inline-start-width: var(--vlt-space-2);
+  background: var(--vlt-color-bg-surface);
   color: var(--vlt-color-text-secondary);
 }
 
@@ -73,21 +74,23 @@
 
 .prose pre {
   padding: var(--vlt-space-4);
-  border: 1px solid var(--vlt-color-border-default);
+  border: var(--vlt-border-width) solid var(--vlt-color-border-default);
   border-radius: var(--vlt-radius-md);
-  background: var(--vlt-color-bg-subtle);
+  background: var(--vlt-color-bg-surface);
+  box-shadow: var(--vlt-shadow-md);
   overflow-x: auto;
   line-height: var(--vlt-line-height-sm);
 }
 
 .prose img {
   block-size: auto;
+  border: var(--vlt-border-width) solid var(--vlt-color-border-default);
   border-radius: var(--vlt-radius-md);
 }
 
 .prose hr {
   border: 0;
-  border-block-start: 1px solid var(--vlt-color-border-default);
+  border-block-start: var(--vlt-border-width) solid var(--vlt-color-border-default);
 }
 
 /* 表は横にはみ出すことがあるので、表そのものをスクロールさせる */
@@ -102,7 +105,7 @@
 
 .prose :is(th, td) {
   padding: var(--vlt-space-2) var(--vlt-space-3);
-  border: 1px solid var(--vlt-color-border-default);
+  border: var(--vlt-border-width) solid var(--vlt-color-border-default);
   text-align: start;
 }
 

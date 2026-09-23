@@ -8,7 +8,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "check:ui": "voltage check src",
-    "voltage:update": "npm install @fusho-takahashi/voltage@file:../desing-system-project/dist/voltage && voltage install-skill"
+    "voltage:update": "npm uninstall @fusho-takahashi/voltage && npm install @fusho-takahashi/voltage@file:../desing-system-project/dist/voltage && voltage install-skill"
   },
   "dependencies": {
     "@analogjs/astro-angular": "^2.7.2",

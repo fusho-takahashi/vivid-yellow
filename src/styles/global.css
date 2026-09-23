@@ -30,7 +30,7 @@ body {
 .site-header {
   background: var(--vlt-color-primary-solid);
   color: var(--vlt-color-primary-on-solid);
-  box-shadow: var(--vlt-shadow-sm);
+  border-block-end: var(--vlt-border-width) solid var(--vlt-color-border-default);
 }
 
 .site-header-inner {
@@ -84,7 +84,7 @@ body {
 /* ---------------------------------------------------------------- フッター */
 .site-footer {
   padding: var(--vlt-space-6) var(--vlt-space-4);
-  border-block-start: 1px solid var(--vlt-color-border-default);
+  border-block-start: var(--vlt-border-width) solid var(--vlt-color-border-default);
   background: var(--vlt-color-bg-surface);
   color: var(--vlt-color-text-muted);
   font-size: var(--vlt-font-size-sm);
@@ -97,34 +97,50 @@ body {
   margin-block-end: var(--vlt-space-8);
 }
 
-.page-title {
-  font-size: var(--vlt-font-size-2xl);
-  line-height: var(--vlt-line-height-2xl);
+/*
+ * ページと記事のタイトルは、黄色いベタ塗りのラベルにする。
+ * 折り返したときも行ごとに帯が付くよう box-decoration-break: clone を使う。
+ */
+.page-title,
+.post-title {
   font-weight: var(--vlt-font-weight-bold);
 }
 
-.page-title-accent {
-  color: var(--vlt-color-primary-fg);
+.page-title-label,
+.post-title-label {
+  padding: 0 var(--vlt-space-2);
+  background: var(--vlt-color-primary-solid);
+  color: var(--vlt-color-primary-on-solid);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.page-title {
+  font-size: var(--vlt-font-size-2xl);
+  line-height: var(--vlt-line-height-2xl);
 }
 
 /* ---------------------------------------------------------------- 記事の一覧 */
+/* 記事カードは常に硬い影を持ち、ホバーで影の反対方向に浮き上がる */
 .post-card {
+  --vlt-card-shadow: var(--vlt-shadow-md);
+
   transition:
-    transform var(--vlt-duration-base) var(--vlt-ease-out),
-    box-shadow var(--vlt-duration-base) var(--vlt-ease-out);
+    transform var(--vlt-duration-fast) var(--vlt-ease-out),
+    box-shadow var(--vlt-duration-fast) var(--vlt-ease-out);
 }
 
 @media (hover: hover) {
   .post-card:hover {
-    --vlt-card-shadow: var(--vlt-shadow-md);
+    --vlt-card-shadow: var(--vlt-shadow-lg);
 
-    transform: translateY(-2px);
+    transform: translate(-2px, -2px);
   }
 }
 
 .post-card-title {
-  font-size: var(--vlt-font-size-lg);
-  line-height: var(--vlt-line-height-lg);
+  font-size: var(--vlt-font-size-xl);
+  line-height: var(--vlt-line-height-xl);
   font-weight: var(--vlt-font-weight-bold);
 }
 
@@ -135,7 +151,24 @@ body {
 
 .post-card-title a:hover {
   text-decoration: underline;
+  text-decoration-thickness: var(--vlt-border-width);
   text-underline-offset: 0.2em;
+}
+
+/* カード全体をクリックできるようにする（見出しのリンクを広げる） */
+.post-card {
+  position: relative;
+}
+
+.post-card-title a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+/* タグのリンクは広げたリンクより手前に出す */
+.post-card .tag-list {
+  position: relative;
 }
 
 .post-meta {
@@ -155,9 +188,13 @@ body {
   gap: var(--vlt-space-4);
 }
 
+.tag-grid > li {
+  --vlt-card-shadow: var(--vlt-shadow-sm);
+}
+
 .tag-grid-name {
   font-weight: var(--vlt-font-weight-bold);
-  color: var(--vlt-color-primary-fg);
+  color: var(--vlt-color-text-primary);
   text-decoration: none;
 }
 
@@ -169,23 +206,28 @@ body {
 .post-header {
   padding-block-end: var(--vlt-space-6);
   margin-block-end: var(--vlt-space-8);
-  border-block-end: 1px solid var(--vlt-color-border-default);
+  border-block-end: var(--vlt-border-width) solid var(--vlt-color-border-default);
 }
 
 .post-title {
   font-size: var(--vlt-font-size-2xl);
   line-height: var(--vlt-line-height-2xl);
-  font-weight: var(--vlt-font-weight-bold);
 }
 
 .post-footer {
   margin-block-start: var(--vlt-space-12);
   padding-block-start: var(--vlt-space-6);
-  border-block-start: 1px solid var(--vlt-color-border-default);
+  border-block-start: var(--vlt-border-width) solid var(--vlt-color-border-default);
 }
 
 @media (width >= 48rem) {
+  .page-title,
   .post-title {
+    font-size: var(--vlt-font-size-3xl);
+    line-height: var(--vlt-line-height-3xl);
+  }
+
+  .site-logo {
     font-size: var(--vlt-font-size-3xl);
     line-height: var(--vlt-line-height-3xl);
   }
