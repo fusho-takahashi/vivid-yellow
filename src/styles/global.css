@@ -98,19 +98,25 @@ body {
 }
 
 /*
- * ページと記事のタイトルは、黄色いベタ塗りのラベルにする。
- * 折り返したときも行ごとに帯が付くよう box-decoration-break: clone を使う。
+ * ページと記事のタイトルは、少し傾けて貼ったステッカーにする。
+ * 黄色いラベルに黒枠と硬い影を付け、折り返したときも行ごとに 1 枚のラベルに見えるよう
+ * box-decoration-break: clone を使う。
  */
 .page-title,
 .post-title {
   font-weight: var(--vlt-font-weight-bold);
+  overflow-wrap: anywhere; /* withExperimentalPlatformNavigation のような長い英単語ではみ出さない */
+  transform: rotate(-1.5deg);
+  transform-origin: left center;
 }
 
 .page-title-label,
 .post-title-label {
   padding: 0 var(--vlt-space-2);
+  border: var(--vlt-border-width) solid var(--vlt-color-border-default);
   background: var(--vlt-color-primary-solid);
   color: var(--vlt-color-primary-on-solid);
+  box-shadow: var(--vlt-shadow-md);
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
