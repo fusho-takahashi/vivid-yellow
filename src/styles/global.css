@@ -228,25 +228,77 @@ body {
   color: var(--vlt-color-text-secondary);
 }
 
-/* ---------------------------------------------------------------- タグの一覧 */
-.tag-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
-  gap: var(--vlt-space-4);
+/* ---------------------------------------------------------------- タグの一覧（ステッカー散らし） */
+/*
+ * タグを傾けたステッカーにして散らす。大きさは記事数に応じて部品側が --tag-scale で渡す。
+ * 傾きは 5 枚周期、色は黄色と白の交互。
+ */
+.tag-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--vlt-space-6) var(--vlt-space-5);
+  padding: var(--vlt-space-4) var(--vlt-space-2);
 }
 
-.tag-grid > li {
-  --vlt-card-shadow: var(--vlt-shadow-sm);
+.tag-cloud > li {
+  font-size: calc(var(--vlt-font-size-md) * var(--tag-scale, 1));
+  line-height: var(--vlt-line-height-md);
 }
 
-.tag-grid-name {
+.tag-cloud > li:nth-child(5n + 1) {
+  --tag-tilt: -2deg;
+}
+
+.tag-cloud > li:nth-child(5n + 2) {
+  --tag-tilt: 1.5deg;
+}
+
+.tag-cloud > li:nth-child(5n + 3) {
+  --tag-tilt: -0.5deg;
+}
+
+.tag-cloud > li:nth-child(5n + 4) {
+  --tag-tilt: 2.5deg;
+}
+
+.tag-cloud > li:nth-child(5n) {
+  --tag-tilt: -1.5deg;
+}
+
+.tag-sticker {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--vlt-space-2);
+  padding: var(--vlt-space-1) var(--vlt-space-3);
+  border: var(--vlt-border-width) solid var(--vlt-color-border-default);
+  background: var(--vlt-color-primary-solid);
+  color: var(--vlt-color-primary-on-solid);
   font-weight: var(--vlt-font-weight-bold);
-  color: var(--vlt-color-text-primary);
   text-decoration: none;
+  box-shadow: var(--vlt-shadow-md);
+  transform: rotate(var(--tag-tilt, 0deg));
+  transition:
+    transform var(--vlt-duration-fast) var(--vlt-ease-out),
+    box-shadow var(--vlt-duration-fast) var(--vlt-ease-out);
 }
 
-.tag-grid-name:hover {
-  text-decoration: underline;
+.tag-cloud > li:nth-child(even) .tag-sticker {
+  background: var(--vlt-color-bg-surface);
+  color: var(--vlt-color-text-primary);
+}
+
+@media (hover: hover) {
+  .tag-sticker:hover {
+    box-shadow: var(--vlt-shadow-lg);
+    transform: translate(-2px, -2px);
+  }
+}
+
+.tag-sticker-count {
+  font-family: Bangers, var(--vlt-font-sans);
+  font-size: 0.8em;
+  letter-spacing: 0.02em;
 }
 
 /* ---------------------------------------------------------------- 記事の詳細 */
