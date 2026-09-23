@@ -19,10 +19,16 @@ const ogImagePath = `/og/${slug}.png`;
 
 <Layout title={`${post.title} | VIVID YELLOW`} description={post.title} ogImage={ogImagePath}>
 	<article>
-		<PostHeader post={post} />
-		<div class="prose" set:html={post.content}></div>
-		<footer class="post-footer">
-			<BackLink href="/" label="記事一覧に戻る" />
-		</footer>
+		<div class="post-hero">
+			<div class="post-hero-inner">
+				<PostHeader post={post} />
+			</div>
+		</div>
+		<div class="post-paper">
+			<div class="prose" set:html={post.content}></div>
+			<footer class="post-footer">
+				<BackLink href="/" label="記事一覧に戻る" />
+			</footer>
+		</div>
 	</article>
 </Layout>

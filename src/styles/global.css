@@ -302,10 +302,66 @@ body {
 }
 
 /* ---------------------------------------------------------------- 記事の詳細 */
-.post-header {
-  padding-block-end: var(--vlt-space-6);
-  margin-block-end: var(--vlt-space-8);
+/*
+ * 見出しは画面幅いっぱいの黄色い帯に置き、本文は白い紙に載せる。
+ * 紙の上端を帯に食い込ませて重ねる。
+ */
+.post-hero {
+  /* 帯の中では、枠と影を常に「黄色の上の文字色」にする。
+     ダークの白い枠と黄色い影は、黄色い帯の上では見えないため。
+     --vlt-control-shadow は :root で解決済みの値が継承されるので、ここで組み直す。 */
+  --vlt-color-border-default: var(--vlt-color-primary-on-solid);
+  --vlt-color-control-border: var(--vlt-color-primary-on-solid);
+  --vlt-shadow-sm: 2px 2px 0 0 var(--vlt-color-primary-on-solid);
+  --vlt-shadow-md: 4px 4px 0 0 var(--vlt-color-primary-on-solid);
+  --vlt-control-shadow: var(--vlt-shadow-sm);
+
+  margin-inline: calc(50% - 50vw);
+  margin-block-start: calc(var(--vlt-space-8) * -1);
+  padding: var(--vlt-space-10) var(--vlt-space-4) var(--vlt-space-16);
+  background: var(--vlt-color-primary-solid);
+  color: var(--vlt-color-primary-on-solid);
   border-block-end: var(--vlt-border-width) solid var(--vlt-color-border-default);
+}
+
+.post-hero-inner {
+  max-inline-size: 50rem;
+  margin-inline: auto;
+}
+
+.post-hero .post-header {
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.post-hero .post-meta {
+  color: var(--vlt-color-primary-on-solid);
+}
+
+/* 帯の上のタイトルとタグは白いステッカーにする（黄色の上に黄色では埋もれる） */
+.post-hero .post-title-label {
+  background: var(--vlt-color-bg-surface);
+  color: var(--vlt-color-text-primary);
+}
+
+.post-hero .tag-list .vlt-button {
+  --vlt-button-bg: var(--vlt-color-bg-surface);
+  --vlt-button-bg-hover: var(--vlt-color-bg-subtle);
+  --vlt-button-fg: var(--vlt-color-text-primary);
+}
+
+.post-hero :focus-visible {
+  outline-color: var(--vlt-color-primary-on-solid);
+}
+
+.post-paper {
+  position: relative;
+  margin-block-start: calc(var(--vlt-space-10) * -1);
+  padding: var(--vlt-space-6) var(--vlt-space-5);
+  border: var(--vlt-border-width) solid var(--vlt-color-border-default);
+  background: var(--vlt-color-bg-surface);
+  box-shadow: var(--vlt-shadow-lg);
 }
 
 .post-title {
@@ -320,6 +376,10 @@ body {
 }
 
 @media (width >= 48rem) {
+  .post-paper {
+    padding: var(--vlt-space-10) var(--vlt-space-12);
+  }
+
   .page-title,
   .post-title {
     font-size: var(--vlt-font-size-3xl);

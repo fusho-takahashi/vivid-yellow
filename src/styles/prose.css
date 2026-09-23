@@ -14,6 +14,11 @@
   margin-block-start: var(--vlt-space-5);
 }
 
+/* 本文が見出しで始まるときも、紙の上端に余白を足さない */
+.prose > :first-child {
+  margin-block-start: 0;
+}
+
 .prose :is(h2, h3, h4) {
   font-weight: var(--vlt-font-weight-bold);
   margin-block-start: var(--vlt-space-12);
