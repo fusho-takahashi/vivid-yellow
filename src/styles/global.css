@@ -78,9 +78,31 @@ body {
   border-block-end: var(--vlt-border-width) solid var(--band-fg);
 }
 
-/* 記事ページでは、ヘッダーと見出しの帯をつなげて 1 枚に見せる */
+/*
+ * 記事ページのヘッダーは画面上端に固定する。
+ * 見出しの帯とつなげて 1 枚に見せるため下線は消し、帯が画面外に出たら（data-stuck）
+ * 下線を出す。線は影で描く。border で出し入れするとヘッダーの高さが変わり、本文がガタつくため。
+ */
 body:has(.post-hero) .site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--vlt-z-sticky);
   border-block-end: 0;
+  transition: box-shadow var(--vlt-duration-fast) var(--vlt-ease-out);
+}
+
+body:has(.post-hero) .site-header[data-stuck] {
+  box-shadow: 0 var(--vlt-border-width) 0 0 var(--band-fg);
+}
+
+/*
+ * 見出しへのページ内リンクで、固定したヘッダーの下に見出しが隠れないようにする。
+ * ヘッダーの実際の高さはスクリプトが --header-height で渡す（なければ目安の値）。
+ */
+html:has(.post-hero) {
+  scroll-padding-block-start: calc(
+    var(--header-height, calc(var(--vlt-control-height-lg) * 1.5)) + var(--vlt-space-6)
+  );
 }
 
 .site-header-inner {

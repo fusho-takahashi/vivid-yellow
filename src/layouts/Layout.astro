@@ -97,5 +97,33 @@ const isTags = path.startsWith('/tags');
 		<footer class="site-footer">
 			<p>&copy; 2024 VIVID YELLOW</p>
 		</footer>
+
+		<!--
+			記事ページで固定したヘッダーの下に、見出しの帯がもう見えていないかを data-stuck で示す。
+			帯が見えている間はヘッダーと帯を 1 枚に見せ、過ぎたら下線を出す（global.css）。
+			あわせて、ヘッダーの実際の高さを --header-height で CSS に渡す。
+		-->
+		<script is:inline>
+			(() => {
+				const header = document.querySelector('.site-header');
+				const hero = document.querySelector('.post-hero');
+				if (!header || !hero) return;
+				let observer;
+				// ヘッダーの高さが変わるたび（画面幅でナビが折り返すなど）に測り直す
+				const update = () => {
+					const height = header.offsetHeight;
+					document.documentElement.style.setProperty('--header-height', `${height}px`);
+					observer?.disconnect();
+					if (!('IntersectionObserver' in window)) return;
+					observer = new IntersectionObserver(
+						([entry]) => header.toggleAttribute('data-stuck', !entry.isIntersecting),
+						{ rootMargin: `-${height}px 0px 0px 0px` },
+					);
+					observer.observe(hero);
+				};
+				if ('ResizeObserver' in window) new ResizeObserver(update).observe(header);
+				else update();
+			})();
+		</script>
 	</body>
 </html>
