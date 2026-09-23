@@ -25,38 +25,19 @@
 }
 
 /*
- * h2 は節の区切り。上に紙幅いっぱいの太い黒線を引き、文頭に黄色い四角を置く。
- * 四角は折り返したときも 1 行目にそろえる（1lh = 1 行の高さ）。
+ * h2 は平らな黄色いラベル。黒枠・傾きなし・影なしにして、
+ * h1 の「傾いた影付きステッカー」より一段控えめに見せる。
+ * 折り返したときも、文字の幅に合わせた 1 つの箱で囲む。
  */
 .prose h2 {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--vlt-space-3);
-  padding-block-start: var(--vlt-space-4);
-  border-block-start: calc(var(--vlt-border-width) * 2) solid var(--vlt-color-border-default);
-  font-size: var(--vlt-font-size-xl);
-  line-height: var(--vlt-line-height-xl);
-}
-
-.prose h2::before {
-  content: '';
-  flex: none;
-  inline-size: 0.6em;
-  block-size: 0.6em;
-  margin-block-start: calc((1lh - 0.6em) / 2);
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  padding: 0 var(--vlt-space-2);
   border: var(--vlt-border-width) solid var(--vlt-color-border-default);
   background: var(--vlt-color-primary-solid);
-}
-
-/* 見出しの直前の区切り線（<hr>）は出さない。見出しの太い線と二重になるため */
-.prose hr:has(+ h2) {
-  display: none;
-}
-
-/* 本文の先頭の見出しには区切り線を引かない（紙の上端が区切りになる） */
-.prose > h2:first-child {
-  padding-block-start: 0;
-  border-block-start: 0;
+  color: var(--vlt-color-primary-on-solid);
+  font-size: var(--vlt-font-size-xl);
+  line-height: var(--vlt-line-height-xl);
 }
 
 .prose h3 {
