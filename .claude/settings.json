@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "npx --no-install voltage hook --root \"$CLAUDE_PROJECT_DIR/src\"",
+            "timeout": 30,
+            "statusMessage": "voltage の規約を検査中"
+          }
+        ]
+      }
+    ]
+  }
+}

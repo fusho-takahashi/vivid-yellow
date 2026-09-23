@@ -1,4 +1,10 @@
 ---
+import '@fusho-takahashi/voltage/styles';
+import '@fusho-takahashi/voltage/themes/vivid-yellow.css';
+import '../styles/global.css';
+import '../styles/prose.css';
+import { ThemeToggle } from '../components/theme-toggle';
+
 export interface Props {
 	title: string;
 	description?: string;
@@ -8,7 +14,8 @@ export interface Props {
 const { title, description = "日記と技術発信を行うための個人ブログ", ogImage } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ogImageURL = ogImage ? new URL(ogImage, Astro.site) : undefined;
-import '../styles/global.css';
+const path = Astro.url.pathname;
+const isTags = path.startsWith('/tags');
 ---
 
 <html lang="ja">
@@ -18,9 +25,27 @@ import '../styles/global.css';
 		<link rel="icon" type="image/x-icon" href="/favicon.ico" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
+
+		<!--
+			保存済みのテーマを描画前に反映して、ちらつきを防ぐ。
+			設定がなければ data-theme を付けず、voltage が OS の設定に従う。
+		-->
+		<script is:inline>
+			try {
+				const theme = localStorage.getItem('theme');
+				if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+			} catch {}
+		</script>
+
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet" />
+		<!-- voltage のアイコン（Material Symbols）。voltage は同梱しないので利用側で読み込む -->
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+		/>
+
 		<title>{title}</title>
 		<meta name="description" content={description} />
 
@@ -39,17 +64,22 @@ import '../styles/global.css';
 		{ogImageURL && <meta name="twitter:image" content={ogImageURL} />}
 	</head>
 	<body>
-		<header>
-			<h1>
-				<a href="/">VIVID YELLOW</a>
-			</h1>
+		<header class="site-header">
+			<div class="site-header-inner">
+				<a class="site-logo" href="/">VIVID YELLOW</a>
+				<nav class="site-nav" aria-label="サイト">
+					<a href="/" aria-current={path === '/' ? 'page' : undefined}>記事</a>
+					<a href="/tags" aria-current={isTags ? 'page' : undefined}>タグ</a>
+				</nav>
+				<ThemeToggle client:load />
+			</div>
 		</header>
 
-		<main>
+		<main class="site-main">
 			<slot />
 		</main>
 
-		<footer>
+		<footer class="site-footer">
 			<p>&copy; 2024 VIVID YELLOW</p>
 		</footer>
 	</body>

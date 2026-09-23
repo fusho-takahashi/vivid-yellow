@@ -2,6 +2,8 @@
 import { getPostsByTag, getTags } from '../../lib/microcms';
 import type { Post, Tag } from '../../types/blog';
 import Layout from '../../layouts/Layout.astro';
+import { PostList } from '../../components/post-list';
+import { BackLink } from '../../components/back-link';
 
 export async function getStaticPaths() {
   const tagsResponse = await getTags();
@@ -18,50 +20,16 @@ const tagsResponse = await getTags();
 const currentTag = tagsResponse.contents.find((t: Tag) => t.id === tag);
 ---
 
-<Layout 
-	title={`${currentTag?.name}の記事一覧 | VIVID YELLOW`} 
+<Layout
+	title={`${currentTag?.name}の記事一覧 | VIVID YELLOW`}
 	description={`${currentTag?.name}タグの記事一覧`}
 >
-	<section class="posts">
-		<div class="page-header">
-			<h2>
-				<span class="tag-name">{currentTag?.name}</span>の記事一覧
-			</h2>
-			<p class="post-count">{posts.length}件の記事</p>
-		</div>
-
-		{posts.length === 0 ? (
-			<div class="no-posts">
-				<p>このタグの記事がありません。</p>
-				<a href="/tags" class="back-link">← タグ一覧に戻る</a>
-			</div>
-		) : (
-			<>
-				<div class="post-list">
-					{posts.map((post) => (
-						<article class="post-card">
-							<h3>
-								<a href={`/posts/${post.id}`}>{post.title}</a>
-							</h3>
-							<time datetime={post.publishedAt}>
-								{new Date(post.publishedAt).toLocaleDateString('ja-JP')}
-							</time>
-							{post.tags && post.tags.length > 0 && (
-								<div class="tags">
-									{post.tags.map((postTag) => (
-										<a href={`/tags/${postTag.id}`} class="tag">
-											{postTag.name}
-										</a>
-									))}
-								</div>
-							)}
-						</article>
-					))}
-				</div>
-				<div class="navigation">
-					<a href="/tags" class="back-link">← タグ一覧に戻る</a>
-				</div>
-			</>
-		)}
-	</section>
+	<header class="page-header">
+		<h1 class="page-title"><span class="page-title-accent">#{currentTag?.name}</span> の記事</h1>
+		<p class="post-meta">{posts.length}件の記事</p>
+	</header>
+	<PostList posts={posts} emptyText="このタグの記事がありません。" />
+	<footer class="post-footer">
+		<BackLink href="/tags" label="タグ一覧に戻る" />
+	</footer>
 </Layout>
