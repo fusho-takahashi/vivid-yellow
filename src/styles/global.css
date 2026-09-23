@@ -117,12 +117,90 @@ html:has(.post-hero) {
 }
 
 .site-logo {
+  /* グリッチの残像。白っぽい影（ダークでは薄い黄色）と、文字色を薄めた影 */
+  --glitch-shade: light-dark(
+    var(--vlt-color-bg-surface),
+    color-mix(in oklab, var(--vlt-color-primary-solid) 45%, transparent)
+  );
+  --glitch-ghost: color-mix(in oklab, currentcolor 50%, transparent);
+
+  display: inline-block;
   font-family: Bangers, var(--vlt-font-sans);
   font-size: var(--vlt-font-size-2xl);
   line-height: var(--vlt-line-height-2xl);
   letter-spacing: 0.04em;
   color: inherit;
   text-decoration: none;
+  text-shadow: var(--logo-shadow, none);
+
+  /*
+   * ページを開くと 2 秒おきに 3 回ぶれて止まる（最後のぶれは約 4 秒で終わる）。
+   * 自動の動きを 5 秒以内に収めるため（WCAG 2.2.2）。あとはホバーとフォーカスで 1 回ぶれる。
+   */
+  animation: logo-glitch 2s steps(1) 3;
+}
+
+.site-logo:hover,
+.site-logo:focus-visible {
+  animation: logo-glitch-once 0.25s steps(1) 1;
+}
+
+@keyframes logo-glitch {
+  0% {
+    transform: translate(-3px, 1px) skewX(-8deg);
+    text-shadow:
+      4px 0 var(--glitch-shade),
+      -4px 0 var(--glitch-ghost);
+  }
+
+  2.5% {
+    transform: translate(3px, -1px);
+    text-shadow: -5px 0 var(--glitch-shade);
+  }
+
+  5% {
+    transform: translate(-2px, 0) skewX(6deg);
+    text-shadow: 3px 2px var(--glitch-shade);
+  }
+
+  /* ぶれ終わったら元の影（トップの大きいロゴでは白い影）に戻す */
+  7.5%,
+  100% {
+    transform: none;
+    text-shadow: var(--logo-shadow, none);
+  }
+}
+
+@keyframes logo-glitch-once {
+  0% {
+    transform: translate(-3px, 1px) skewX(-8deg);
+    text-shadow:
+      4px 0 var(--glitch-shade),
+      -4px 0 var(--glitch-ghost);
+  }
+
+  33% {
+    transform: translate(3px, -1px);
+    text-shadow: -5px 0 var(--glitch-shade);
+  }
+
+  66% {
+    transform: translate(-2px, 0) skewX(6deg);
+    text-shadow: 3px 2px var(--glitch-shade);
+  }
+
+  100% {
+    transform: none;
+    text-shadow: var(--logo-shadow, none);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-logo,
+  .site-logo:hover,
+  .site-logo:focus-visible {
+    animation: none;
+  }
 }
 
 .site-nav {
@@ -175,7 +253,6 @@ html:has(.post-hero) {
 }
 
 .site-header--hero .site-logo {
-  display: inline-block;
 
   /* 文字サイズの最大段（3xl）より大きい表示用。段の倍数で書いて、基準と連動させる */
   font-size: clamp(
@@ -186,8 +263,9 @@ html:has(.post-hero) {
   line-height: 0.9;
   letter-spacing: 0.02em;
 
-  /* ライトでは白い影で浮かせる。ダーク（墨色の地）では影を付けない */
-  text-shadow: 4px 4px 0 light-dark(var(--vlt-color-bg-surface), transparent);
+  /* ライトでは白い影で浮かせる。ダーク（墨色の地）では影を付けない。
+     グリッチの後に戻す先になるので、変数で持つ */
+  --logo-shadow: 4px 4px 0 light-dark(var(--vlt-color-bg-surface), transparent);
 }
 
 .site-hero-tagline {
