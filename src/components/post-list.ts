@@ -12,7 +12,7 @@ import { TagList } from './tag-list';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (posts().length) {
-      <ul role="list" vltStack gap="4">
+      <ul role="list" vltStack gap="6" class="post-list">
         @for (post of posts(); track post.id) {
           <li>
             <article vltCard vltStack gap="2" class="post-card">

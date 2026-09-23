@@ -126,11 +126,29 @@ body {
   line-height: var(--vlt-line-height-2xl);
 }
 
-/* ---------------------------------------------------------------- 記事の一覧 */
-/* 記事カードは常に硬い影を持ち、ホバーで影の反対方向に浮き上がる */
+/* ---------------------------------------------------------------- 記事の一覧（付箋コラージュ） */
+/*
+ * 白と黄色の付箋を交互に、少しずつ傾けて貼ったように並べる。
+ * 傾きは 3 枚周期、色は 2 枚周期なので、同じ組み合わせは 6 枚ごとにしか来ない。
+ * ホバーすると傾きがまっすぐに戻り、影の反対方向に浮き上がる。
+ */
+.post-list > li:nth-child(3n + 1) {
+  --card-tilt: -0.8deg;
+}
+
+.post-list > li:nth-child(3n + 2) {
+  --card-tilt: 0.6deg;
+}
+
+.post-list > li:nth-child(3n) {
+  --card-tilt: -0.3deg;
+}
+
 .post-card {
   --vlt-card-shadow: var(--vlt-shadow-md);
 
+  position: relative;
+  transform: rotate(var(--card-tilt, 0deg));
   transition:
     transform var(--vlt-duration-fast) var(--vlt-ease-out),
     box-shadow var(--vlt-duration-fast) var(--vlt-ease-out);
@@ -144,10 +162,37 @@ body {
   }
 }
 
+/*
+ * 黄色い付箋。塗りの上なので、文字はすべて on-solid にそろえる。
+ * 控えめな灰色（text-muted）は黄色の上でコントラストが足りない（light で約 3.2）。
+ */
+.post-list > li:nth-child(even) .post-card {
+  --vlt-card-bg: var(--vlt-color-primary-solid);
+
+  color: var(--vlt-color-primary-on-solid);
+}
+
+.post-list > li:nth-child(even) :is(.post-card-title a, .post-meta) {
+  color: var(--vlt-color-primary-on-solid);
+}
+
+/* 黄色系のタグは黄色い付箋の上で埋もれるので、白地にする */
+.post-list > li:nth-child(even) .tag-list .vlt-button {
+  --vlt-button-bg: var(--vlt-color-bg-surface);
+  --vlt-button-bg-hover: var(--vlt-color-bg-subtle);
+  --vlt-button-fg: var(--vlt-color-text-primary);
+}
+
+/* ダークのフォーカスリング（明るい灰色）は黄色の上で見えないので、黄色い付箋の中では黒にする */
+.post-list > li:nth-child(even) :focus-visible {
+  outline-color: var(--vlt-color-primary-on-solid);
+}
+
 .post-card-title {
   font-size: var(--vlt-font-size-xl);
   line-height: var(--vlt-line-height-xl);
   font-weight: var(--vlt-font-weight-bold);
+  overflow-wrap: anywhere;
 }
 
 .post-card-title a {
@@ -162,10 +207,6 @@ body {
 }
 
 /* カード全体をクリックできるようにする（見出しのリンクを広げる） */
-.post-card {
-  position: relative;
-}
-
 .post-card-title a::after {
   content: '';
   position: absolute;
