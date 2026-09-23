@@ -13,7 +13,7 @@ export interface Props {
 	hero?: boolean;
 }
 
-const { title, description = "日記と技術発信を行うための個人ブログ", ogImage, hero = false } = Astro.props;
+const { title, description = "毎日を、黄色マックスで！！ Angular の技術記事と、日々のことを書くブログ。", ogImage, hero = false } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ogImageURL = ogImage ? new URL(ogImage, Astro.site) : undefined;
 const path = Astro.url.pathname;
@@ -74,7 +74,7 @@ const isTags = path.startsWith('/tags');
 					</nav>
 					<ThemeToggle client:load />
 					<h1 class="site-hero-title"><a class="site-logo" href="/">VIVID YELLOW</a></h1>
-					<p class="site-hero-tagline">日記と技術発信のブログ</p>
+					<p class="site-hero-tagline" lang="en">Every day, maximum yellow!!</p>
 				</div>
 			</header>
 		) : (
