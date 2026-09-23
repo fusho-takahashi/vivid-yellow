@@ -9,9 +9,11 @@ export interface Props {
 	title: string;
 	description?: string;
 	ogImage?: string;
+	/** トップページ用。ヘッダーを大きな黄色いヒーローにし、ロゴをページの見出しにする */
+	hero?: boolean;
 }
 
-const { title, description = "日記と技術発信を行うための個人ブログ", ogImage } = Astro.props;
+const { title, description = "日記と技術発信を行うための個人ブログ", ogImage, hero = false } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ogImageURL = ogImage ? new URL(ogImage, Astro.site) : undefined;
 const path = Astro.url.pathname;
@@ -36,7 +38,6 @@ const isTags = path.startsWith('/tags');
 				if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
 			} catch {}
 		</script>
-
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet" />
@@ -64,16 +65,30 @@ const isTags = path.startsWith('/tags');
 		{ogImageURL && <meta name="twitter:image" content={ogImageURL} />}
 	</head>
 	<body>
-		<header class="site-header">
-			<div class="site-header-inner">
-				<a class="site-logo" href="/">VIVID YELLOW</a>
-				<nav class="site-nav" aria-label="サイト">
-					<a href="/" aria-current={path === '/' ? 'page' : undefined}>記事</a>
-					<a href="/tags" aria-current={isTags ? 'page' : undefined}>タグ</a>
-				</nav>
-				<ThemeToggle client:load />
-			</div>
-		</header>
+		{hero ? (
+			<header class="site-header site-header--hero">
+				<div class="site-header-inner">
+					<nav class="site-nav" aria-label="サイト">
+						<a href="/" aria-current={path === '/' ? 'page' : undefined}>記事</a>
+						<a href="/tags" aria-current={isTags ? 'page' : undefined}>タグ</a>
+					</nav>
+					<ThemeToggle client:load />
+					<h1 class="site-hero-title"><a class="site-logo" href="/">VIVID YELLOW</a></h1>
+					<p class="site-hero-tagline">日記と技術発信のブログ</p>
+				</div>
+			</header>
+		) : (
+			<header class="site-header">
+				<div class="site-header-inner">
+					<a class="site-logo" href="/">VIVID YELLOW</a>
+					<nav class="site-nav" aria-label="サイト">
+						<a href="/" aria-current={path === '/' ? 'page' : undefined}>記事</a>
+						<a href="/tags" aria-current={isTags ? 'page' : undefined}>タグ</a>
+					</nav>
+					<ThemeToggle client:load />
+				</div>
+			</header>
+		)}
 
 		<main class="site-main">
 			<slot />

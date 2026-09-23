@@ -8,7 +8,6 @@ const postsResponse = await getPosts();
 const posts: Post[] = postsResponse.contents;
 ---
 
-<Layout title="VIVID YELLOW">
-	<h1 class="visually-hidden">記事一覧</h1>
+<Layout title="VIVID YELLOW" hero>
 	<PostList posts={posts} />
 </Layout>
