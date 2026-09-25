@@ -13,7 +13,7 @@ export interface Props {
 	hero?: boolean;
 }
 
-const { title, description = "yellow yellow happy! Angular の技術記事と、日々のことを書くブログ。", ogImage, hero = false } = Astro.props;
+const { title, description = "fusho-takahashi の vivid な Blog", ogImage, hero = false } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ogImageURL = ogImage ? new URL(ogImage, Astro.site) : undefined;
 const path = Astro.url.pathname;
