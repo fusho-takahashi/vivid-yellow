@@ -105,7 +105,7 @@ npm run check:ui
 
 ### voltage の更新
 
-voltage はローカルの `../desing-system-project/dist/voltage` をコピーで入れている（`.npmrc` の `install-links=true`。シンボリックリンクだと Angular が 2 重に読み込まれる）。voltage を直してビルドしたら次で取り込む。
+voltage はローカルの `../desing-system-project/dist/voltage` を `npm pack` した tarball（`vendor/fusho-takahashi-voltage-*.tgz`）をコミットして入れている。Cloudflare のビルド環境には `../desing-system-project` がないため、フォルダを直接参照できない。tarball はコピーで入るので、シンボリックリンクのように Angular が 2 重に読み込まれることもない。voltage を直してビルドしたら次で取り込み、tarball・`package.json`・`package-lock.json` をあわせてコミットする。
 
 ```bash
 npm run voltage:update

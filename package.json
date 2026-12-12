@@ -8,7 +8,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "check:ui": "voltage check src",
-    "voltage:update": "npm uninstall @fusho-takahashi/voltage && npm install @fusho-takahashi/voltage@file:../desing-system-project/dist/voltage && voltage install-skill"
+    "voltage:update": "rm -f vendor/fusho-takahashi-voltage-*.tgz && npm pack ../desing-system-project/dist/voltage --pack-destination vendor && npm uninstall @fusho-takahashi/voltage && npm install ./vendor/fusho-takahashi-voltage-*.tgz && voltage install-skill"
   },
   "dependencies": {
     "@analogjs/astro-angular": "^2.7.2",
@@ -20,7 +20,7 @@
     "@angular/platform-browser": "^22.1.7",
     "@angular/platform-server": "^22.1.7",
     "@astrojs/cloudflare": "^12.6.0",
-    "@fusho-takahashi/voltage": "file:../desing-system-project/dist/voltage",
+    "@fusho-takahashi/voltage": "file:vendor/fusho-takahashi-voltage-0.1.0.tgz",
     "astro": "^5.12.0",
     "microcms-js-sdk": "^3.2.0",
     "rxjs": "^7.8.2",
