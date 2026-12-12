@@ -13,7 +13,7 @@ Astro + TypeScript + microCMSを使用した個人ブログサイトです。日
 - **フロントエンド**: Astro + TypeScript
 - **CMS**: microCMS
 - **スタイリング**: CSS（レスポンシブ対応）
-- **デプロイ**: Cloudflare Pages（推奨）
+- **デプロイ**: Cloudflare Workers（Workers Builds）
 
 ## 📁 プロジェクト構成
 
@@ -128,7 +128,9 @@ microCMSで以下のAPIを作成してください：
 
 ## 🌐 デプロイ
 
-### Cloudflare Pagesでのデプロイ
+### Cloudflare Workersでのデプロイ
+
+静的アセットを配信する Worker としてデプロイします。Worker の設定は `wrangler.jsonc` にあります。
 
 #### 1. GitHubリポジトリの準備
 このプロジェクトは既にGitHubにプッシュされています：
@@ -136,28 +138,27 @@ microCMSで以下のAPIを作成してください：
 https://github.com/fusho-takahashi/vivid-yellow.git
 ```
 
-#### 2. Cloudflare Pagesでの設定
-1. [Cloudflare Pages](https://pages.cloudflare.com/) にログイン
-2. 「Create a project」をクリック
-3. 「Connect to Git」を選択してGitHubを連携
-4. `vivid-yellow` リポジトリを選択
-5. 以下の設定を入力：
-   - **Project name**: `vivid-yellow` (任意)
+#### 2. Workers Buildsでの設定
+1. Cloudflare ダッシュボードの「Workers & Pages」で `vivid-yellow` を開く
+2. 「Settings」→「Builds」で GitHub の `vivid-yellow` リポジトリを接続
+3. 以下の設定を入力：
    - **Production branch**: `main`
    - **Build command**: `npm run build`
-   - **Build output directory**: `dist`
+   - **Deploy command**: `npx wrangler deploy`
+   - **Preview command**: `npx wrangler preview`
+   - **Root directory**: `/`
 
 #### 3. 環境変数の設定
-「Settings」→「Environment variables」で以下を設定：
-- `MICROCMS_SERVICE_DOMAIN`: あなたのmicroCMSサービスドメイン
-- `MICROCMS_API_KEY`: あなたのmicroCMS APIキー
+本番（Production）と Previews Base の両方に、ビルド用の変数として以下を設定：
+- `MICROCMS_SERVICE_DOMAIN`: あなたのmicroCMSサービスドメイン（平文）
+- `MICROCMS_API_KEY`: あなたのmicroCMS APIキー（シークレット）
 
 #### 4. デプロイ
-設定完了後、自動的にビルド・デプロイが開始されます。
-以降、`main`ブランチへのプッシュで自動デプロイされます。
+- `main` ブランチへのプッシュで本番（https://vivid-yellow.fusho.workers.dev ）に自動デプロイされます
+- それ以外のブランチへのプッシュでは、本番に影響しないプレビュー（`https://<ブランチ名>-vivid-yellow.fusho.workers.dev`）が作られます
 
 #### 5. カスタムドメイン（オプション）
-「Custom domains」で独自ドメインを設定可能です。
+Worker の「Settings」→「Domains & Routes」で独自ドメインを設定可能です。
 
 ## 📝 機能
 
