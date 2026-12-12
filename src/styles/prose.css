@@ -1,0 +1,144 @@
+/*
+ * 記事本文（microCMS のリッチエディタが出力する HTML）の組版。
+ *
+ * 本文の組版は voltage に含めず、ブログ側に置く（docs/03-roadmap.md の Step 3 の判断）。
+ * 他のアプリでも同じものが欲しくなったら voltage に移す。
+ */
+.prose {
+  font-size: var(--vlt-font-size-md);
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+
+.prose > * + * {
+  margin-block-start: var(--vlt-space-5);
+}
+
+/* 本文が見出しで始まるときも、紙の上端に余白を足さない */
+.prose > :first-child {
+  margin-block-start: 0;
+}
+
+.prose :is(h2, h3, h4) {
+  font-weight: var(--vlt-font-weight-bold);
+  margin-block-start: var(--vlt-space-12);
+}
+
+/*
+ * h2 は平らな黄色いラベル。黒枠・傾きなし・影なしにして、
+ * h1 の「傾いた影付きステッカー」より一段控えめに見せる。
+ * 折り返したときも、文字の幅に合わせた 1 つの箱で囲む。
+ */
+.prose h2 {
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  padding: 0 var(--vlt-space-2);
+  border: var(--vlt-border-width) solid var(--vlt-color-border-default);
+  background: var(--vlt-color-primary-solid);
+  color: var(--vlt-color-primary-on-solid);
+  font-size: var(--vlt-font-size-xl);
+  line-height: var(--vlt-line-height-xl);
+}
+
+.prose h3 {
+  font-size: var(--vlt-font-size-lg);
+  line-height: var(--vlt-line-height-lg);
+}
+
+.prose h4 {
+  font-size: var(--vlt-font-size-md);
+  line-height: var(--vlt-line-height-md);
+}
+
+.prose :is(h2, h3, h4) + * {
+  margin-block-start: var(--vlt-space-3);
+}
+
+.prose :is(ul, ol) {
+  padding-inline-start: var(--vlt-space-6);
+}
+
+.prose li + li {
+  margin-block-start: var(--vlt-space-1);
+}
+
+.prose a {
+  color: var(--vlt-color-primary-fg);
+  text-underline-offset: 0.2em;
+}
+
+.prose strong {
+  font-weight: var(--vlt-font-weight-bold);
+}
+
+.prose blockquote {
+  padding: var(--vlt-space-3) var(--vlt-space-4);
+  border: var(--vlt-border-width) solid var(--vlt-color-border-default);
+  border-inline-start-width: var(--vlt-space-2);
+  background: var(--vlt-color-bg-surface);
+  color: var(--vlt-color-text-secondary);
+}
+
+.prose :not(pre) > code {
+  /* 周りの文字サイズに合わせて伸縮させたいので、ここだけ em で書く */
+  padding: 0.1em 0.35em;
+  border-radius: var(--vlt-radius-sm);
+  background: var(--vlt-color-bg-subtle);
+}
+
+.prose pre {
+  padding: var(--vlt-space-4);
+  border: var(--vlt-border-width) solid var(--vlt-color-border-default);
+  border-radius: var(--vlt-radius-md);
+  background: var(--vlt-color-bg-surface);
+  box-shadow: var(--vlt-shadow-md);
+  overflow-x: auto;
+  line-height: var(--vlt-line-height-sm);
+}
+
+.prose img {
+  block-size: auto;
+  border: var(--vlt-border-width) solid var(--vlt-color-border-default);
+  border-radius: var(--vlt-radius-md);
+}
+
+.prose hr {
+  border: 0;
+  border-block-start: var(--vlt-border-width) solid var(--vlt-color-border-default);
+}
+
+/* 表は横にはみ出すことがあるので、表そのものをスクロールさせる */
+.prose table {
+  display: block;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: var(--vlt-font-size-sm);
+  line-height: var(--vlt-line-height-sm);
+}
+
+.prose :is(th, td) {
+  padding: var(--vlt-space-2) var(--vlt-space-3);
+  border: var(--vlt-border-width) solid var(--vlt-color-border-default);
+  text-align: start;
+}
+
+.prose th {
+  background: var(--vlt-color-primary-subtle);
+  color: var(--vlt-color-primary-on-subtle);
+  font-weight: var(--vlt-font-weight-bold);
+}
+
+.prose tbody tr:nth-child(even) td {
+  background: var(--vlt-color-bg-subtle);
+}
+
+.prose :is(th, td) p {
+  margin: 0;
+}
+
+@media (width >= 48rem) {
+  .prose {
+    font-size: var(--vlt-font-size-lg);
+  }
+}

@@ -2,6 +2,10 @@
   "name": "vivid-yellow",
   "compatibility_date": "2025-07-21",
   "assets": {
-    "directory": "./dist"
-  }
+    "directory": "./dist",
+    // 存在しない URL には 404.html を HTTP 404 で返す
+    "not_found_handling": "404-page"
+  },
+  // main 以外のブランチを Worker Previews で公開する。中身は本番と同じなので空でよい
+  "previews": {}
 }

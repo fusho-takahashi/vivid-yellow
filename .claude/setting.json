@@ -1,6 +1,0 @@
-{
-  "permissions": {
-    "allow": ["Bash(gh pr view:*)"],
-    "deny": ["Bash(rm:*)", "Bash(sudo:*)", "Read(.env.*)"]
-  }
-}

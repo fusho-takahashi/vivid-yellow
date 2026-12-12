@@ -22,7 +22,8 @@
 
 - **フレームワーク**: Astro
 - **言語**: TypeScript
-- **スタイリング**: CSS（レスポンシブデザイン対応）
+- **スタイリング**: デザインシステム [voltage](../desing-system-project)（`@fusho-takahashi/voltage`）＋ CSS
+- **UI 部品**: Angular のスタンドアロンコンポーネント（`@analogjs/astro-angular` で Astro に埋め込む）
 
 ### CMS
 
@@ -81,12 +82,34 @@ MICROCMS_API_KEY=your-api-key
 
 ## デザイン要件
 
-### カラースキーム
+見た目は voltage の `vivid-yellow` テーマで作る。色・余白・文字サイズを CSS に直接書かず、voltage のトークン（`--vlt-*`）を使う。ライト／ダークの両方に対応している。
 
-- **メインカラー**: 黄色系（#FFD700, #FFF44F など）
-- **アクセントカラー**: 黄色の補色や類似色
-- **テキストカラー**: ダークグレー（#333333）
-- **背景色**: ホワイト、薄い黄色
+### UI の書き方
+
+- UI の部品は `src/components/` に Angular のスタンドアロンコンポーネントとして書き、voltage のディレクティブ（`vltButton`、`vltCard` など）を使う。書き方は Skill（`.claude/skills/voltage`）に従う
+- `.astro` はレイアウトとデータ取得だけの薄い層にする
+- `client:*` を付けない部品はビルド時に静的な HTML になり、JS は送られない。ブラウザで動く必要がある部品（今はテーマ切替だけ）にだけ `client:load` を付ける
+- **Astro から直接置く部品では `input.required` を使わない。** Astro 統合は最初の描画のあとで値を渡すため、`NG0950` で落ちる。任意入力にして、値がなければ何も描かない形にする
+- 部品のスタイルは `styles` に書かず `src/styles/` のグローバル CSS に書く（部品を置いた数だけ `<style>` が出力されるため）
+- 記事本文（microCMS のリッチエディタの HTML）の組版は `src/styles/prose.css`
+
+### 検査
+
+編集のたびに Claude Code のフックが `voltage check` を走らせ、規約違反を差し戻す。手動では次で確認できる。
+
+```bash
+npm run check:ui
+```
+
+`.astro` ファイルは検査されない。
+
+### voltage の更新
+
+voltage はローカルの `../desing-system-project/dist/voltage` を `npm pack` した tarball（`vendor/fusho-takahashi-voltage-*.tgz`）をコミットして入れている。Cloudflare のビルド環境には `../desing-system-project` がないため、フォルダを直接参照できない。tarball はコピーで入るので、シンボリックリンクのように Angular が 2 重に読み込まれることもない。voltage を直してビルドしたら次で取り込み、tarball・`package.json`・`package-lock.json` をあわせてコミットする。
+
+```bash
+npm run voltage:update
+```
 
 ### デザインコンセプト
 
@@ -212,5 +235,4 @@ MICROCMS_API_KEY=your-api-key
 
 - RSS フィード
 - 記事検索機能
-- ダークモード対応
 - コメント機能（将来的に）

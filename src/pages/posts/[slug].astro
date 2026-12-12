@@ -2,6 +2,8 @@
 import { getPost, getPosts } from '../../lib/microcms';
 import type { Post } from '../../types/blog';
 import Layout from '../../layouts/Layout.astro';
+import { PostHeader } from '../../components/post-header';
+import { BackLink } from '../../components/back-link';
 
 export async function getStaticPaths() {
   const postsResponse = await getPosts();
@@ -16,29 +18,17 @@ const ogImagePath = `/og/${slug}.png`;
 ---
 
 <Layout title={`${post.title} | VIVID YELLOW`} description={post.title} ogImage={ogImagePath}>
-	<article class="post">
-		<header class="post-header">
-			<h1>{post.title}</h1>
-			<div class="post-header-meta">
-				<time datetime={post.publishedAt}>
-					{new Date(post.publishedAt).toLocaleDateString('ja-JP')}
-				</time>
-				{post.tags && post.tags.length > 0 && (
-					<div class="tags">
-						{post.tags.map((tag) => (
-							<a href={`/tags/${tag.id}`} class="tag">
-								{tag.name}
-							</a>
-						))}
-					</div>
-				)}
+	<article>
+		<div class="post-hero">
+			<div class="post-hero-inner">
+				<PostHeader post={post} />
 			</div>
-		</header>
-
-		<div class="post-content" set:html={post.content}></div>
-
-		<footer class="post-footer">
-			<a href="/" class="back-link">← 記事一覧に戻る</a>
-		</footer>
+		</div>
+		<div class="post-paper">
+			<div class="prose" set:html={post.content}></div>
+			<footer class="post-footer">
+				<BackLink href="/" label="記事一覧に戻る" />
+			</footer>
+		</div>
 	</article>
 </Layout>
