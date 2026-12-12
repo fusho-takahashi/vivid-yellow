@@ -33,7 +33,9 @@
 
 ### デプロイメント
 
-- **Cloudflare Pages**でホスティング
+- **Cloudflare Workers**（静的アセット）でホスティング。設定は `wrangler.jsonc`
+- Workers Builds で GitHub とつなぎ、`main` への push で本番にデプロイする（`npx wrangler deploy`）
+- `main` 以外のブランチへの push では Worker Previews にプレビューを作る（`npx wrangler preview`）
 - 独自ドメインを設定
 
 ### 環境変数
@@ -228,7 +230,7 @@ npm run voltage:update
 
 1. ローカル開発環境でのテスト
 2. microCMS 設定とコンテンツ作成
-3. Cloudflare Pages でのデプロイ
+3. Cloudflare Workers でのデプロイ
 4. 独自ドメインの設定
 
 ## 今後の拡張予定（オプション）
