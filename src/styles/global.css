@@ -431,6 +431,11 @@ html:has(.post-hero) {
   color: var(--vlt-color-text-secondary);
 }
 
+/* 404 ページ。案内文と戻るリンクの間をあける */
+.not-found-message {
+  margin-block-end: var(--vlt-space-6);
+}
+
 /* ---------------------------------------------------------------- タグの一覧（ステッカー散らし） */
 /*
  * タグを傾けたステッカーにして散らす。大きさは記事数に応じて部品側が --tag-scale で渡す。
