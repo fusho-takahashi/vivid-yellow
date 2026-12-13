@@ -19,7 +19,6 @@
     "@angular/core": "^22.1.7",
     "@angular/platform-browser": "^22.1.7",
     "@angular/platform-server": "^22.1.7",
-    "@astrojs/cloudflare": "^12.6.0",
     "@fusho-takahashi/voltage": "file:vendor/fusho-takahashi-voltage-0.1.0.tgz",
     "astro": "^5.12.0",
     "microcms-js-sdk": "^3.2.0",
