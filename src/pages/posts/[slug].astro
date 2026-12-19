@@ -1,5 +1,6 @@
 ---
 import { getPost, getPosts } from '../../lib/microcms';
+import { highlightCode } from '../../lib/highlight-code';
 import type { Post } from '../../types/blog';
 import Layout from '../../layouts/Layout.astro';
 import { PostHeader } from '../../components/post-header';
@@ -14,6 +15,7 @@ export async function getStaticPaths() {
 
 const { slug } = Astro.params;
 const post = await getPost(slug as string);
+const content = await highlightCode(post.content);
 const ogImagePath = `/og/${slug}.png`;
 ---
 
@@ -25,7 +27,7 @@ const ogImagePath = `/og/${slug}.png`;
 			</div>
 		</div>
 		<div class="post-paper">
-			<div class="prose" set:html={post.content}></div>
+			<div class="prose" set:html={content}></div>
 			<footer class="post-footer">
 				<BackLink href="/" label="記事一覧に戻る" />
 			</footer>
