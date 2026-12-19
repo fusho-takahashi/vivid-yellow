@@ -90,10 +90,32 @@
   padding: var(--vlt-space-4);
   border: var(--vlt-border-width) solid var(--vlt-color-border-default);
   border-radius: var(--vlt-radius-md);
-  background: var(--vlt-color-bg-surface);
+  /* 本文の紙（bg-surface）と同じ色だとコードが本文に溶けるので、一段沈める */
+  background: var(--vlt-color-bg-subtle);
   box-shadow: var(--vlt-shadow-md);
   overflow-x: auto;
   line-height: var(--vlt-line-height-sm);
+}
+
+/* 言語ラベル。sticky にして、横にスクロールしても左端に残す */
+.prose pre[data-language]::before {
+  content: attr(data-language);
+  position: sticky;
+  inset-inline-start: 0;
+  display: block;
+  inline-size: fit-content;
+  margin-block-end: var(--vlt-space-2);
+  color: var(--vlt-color-text-muted);
+  font-size: var(--vlt-font-size-xs);
+  font-weight: var(--vlt-font-weight-bold);
+}
+
+/*
+ * Shiki はトークンにライト・ダーク両方の色を CSS 変数で持たせている（src/lib/highlight-code.ts）。
+ * voltage がテーマに合わせて color-scheme を切り替えるので、light-dark() で選ぶだけで追従する。
+ */
+.prose .shiki span {
+  color: light-dark(var(--shiki-light), var(--shiki-dark));
 }
 
 .prose img {
